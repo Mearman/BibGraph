@@ -108,6 +108,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # semantic-release verifies push access even on a dry run, and this job pushes the version bump commit
+    permissions:
+      contents: write
     outputs:
       next-version: ${{ steps.version.outputs.next-version }}
       should-release: ${{ steps.version.outputs.should-release }}
