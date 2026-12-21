@@ -108,13 +108,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    # semantic-release verifies push access even on a dry run, and this job pushes the version bump commit
+    # semantic-release verifies push access even on a dry run
     permissions:
       contents: write
     outputs:
       next-version: ${{ steps.version.outputs.next-version }}
       should-release: ${{ steps.version.outputs.should-release }}
-      updated-package-json: ${{ steps.version.outputs.updated-package-json }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -152,23 +151,10 @@ jobs:
             {
               echo "next-version=$VERSION"
               echo "should-release=true"
-              echo "updated-package-json=true"
             } >> "$GITHUB_OUTPUT"
 
             # Log informational messages to stdout (not to GITHUB_OUTPUT)
             echo "Next version will be: $VERSION"
-
-            # Update package.json with next version for build
-            jq --arg version "$VERSION" '.version = $version' package.json > package.json.tmp
-            mv package.json.tmp package.json
-            echo "Updated package.json with version: $VERSION"
-
-            # Commit and push the version update
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add package.json
-            git commit -m "chore(ci): bump version to $VERSION for build [skip ci]"
-            git push origin main
           else
             # No new release needed, use current version from package.json
             VERSION=$(jq -r .version package.json)
@@ -177,7 +163,6 @@ jobs:
             {
               echo "next-version=$VERSION"
               echo "should-release=false"
-              echo "updated-package-json=false"
             } >> "$GITHUB_OUTPUT"
 
             # Log informational message to stdout
