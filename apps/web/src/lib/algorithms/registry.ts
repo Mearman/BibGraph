@@ -46,13 +46,13 @@ export interface AlgorithmSpec {
 const EXPLORATION_ROSTER: readonly AlgorithmSpec[] = [
 	{ id: "standard-bfs", label: "standard-bfs", family: "baseline", stage: "exploration", description: "Expands evenly outward from every seed in turn.", run: standardBfs },
 	{ id: "frontier-balanced", label: "frontier-balanced", family: "baseline", stage: "exploration", description: "Always expands the smallest frontier, keeping seeds' coverage even.", run: frontierBalanced },
-	{ id: "dome", label: "DOME", family: "novel", stage: "exploration", description: "Expands the highest-degree candidate next.", run: dome },
+	{ id: "dome", label: "DOME", family: "novel", stage: "exploration", description: "Expands the lowest-degree candidate next, leaving hubs until later.", run: dome },
 	{ id: "edge", label: "EDGE", family: "novel", stage: "exploration", description: "Ranks candidates by a degree-weighted entropy score.", run: edge },
-	{ id: "pipe", label: "PIPE", family: "novel", stage: "exploration", description: "Prefers candidates with the most unexplored neighbours.", run: pipe },
+	{ id: "pipe", label: "PIPE", family: "novel", stage: "exploration", description: "Prefers low-degree candidates whose neighbours other seeds' frontiers have already reached, so nodes bridging frontiers are expanded sooner.", run: pipe },
 	{ id: "sage", label: "SAGE", family: "novel", stage: "exploration", description: "Degree-first, then reinforces nodes on discovered seed-to-seed paths.", run: sage },
 	{ id: "reach", label: "REACH", family: "novel", stage: "exploration", description: "Degree-first, then feedback from estimated association strength.", run: reach },
 	{ id: "maze", label: "MAZE", family: "novel", stage: "exploration", description: "PIPE priority, damped by path salience once paths emerge.", run: maze },
-	{ id: "hae", label: "HAE", family: "novel", stage: "exploration", description: "Adaptive-entropy scoring.", run: hae },
+	{ id: "hae", label: "HAE", family: "novel", stage: "exploration", description: "Generalises EDGE with a user-supplied node-type mapper, and behaves like DOME on graphs with a single node type.", run: hae },
 ] as const;
 
 /**

@@ -52,6 +52,15 @@ describe("algorithm registry", () => {
 		expect(new Set(ids).size).toBe(ids.length);
 	});
 
+	it("describes DOME, PIPE and HAE as their graphwise priority functions behave", () => {
+		// graphwise 1.12.4: DOME's priority is the degree itself and the lowest value is expanded first; PIPE's is degree / (1 + path potential), where path potential counts neighbours already visited by another seed's frontier; HAE generalises EDGE with a type mapper and reduces to DOME on a homogeneous graph.
+		expect(algorithmById("dome")?.description).toMatch(/lowest-degree/);
+		expect(algorithmById("dome")?.description).not.toMatch(/highest/);
+		expect(algorithmById("pipe")?.description).toMatch(/other seeds' frontiers/);
+		expect(algorithmById("hae")?.description).toMatch(/EDGE/);
+		expect(algorithmById("hae")?.description).toMatch(/DOME/);
+	});
+
 	it("gives every exploration entry a runnable implementation and a description", () => {
 		for (const spec of algorithmsByStage("exploration")) {
 			expect(typeof spec.run).toBe("function");

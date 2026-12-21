@@ -24,7 +24,7 @@ const explorationRows: readonly ComparisonRow[] = [
 		label: "DOME",
 		family: "novel",
 		stage: "exploration",
-		description: "Expands the highest-degree candidate next.",
+		description: "Expands the lowest-degree candidate next, leaving hubs until later.",
 		value: 2,
 		evidence: EXPLORATION_EVIDENCE,
 		chosen: true,
@@ -85,7 +85,7 @@ describe("AlgorithmComparisonTable", () => {
 		const { onChoose } = renderTable();
 		const exploration = explorationRegion();
 		expect(exploration.querySelector("table")).toHaveAttribute("aria-labelledby", "algorithm-stage-exploration");
-		expect(within(exploration).getByText("Expands the highest-degree candidate next.")).toBeInTheDocument();
+		expect(within(exploration).getByText("Expands the lowest-degree candidate next, leaving hubs until later.")).toBeInTheDocument();
 		expect(within(exploration).queryByText("DOME")).not.toBeInTheDocument();
 		renderTable({ onChoose, showTechnical: true });
 		expect(screen.getByText("DOME")).toBeInTheDocument();
@@ -112,7 +112,7 @@ describe("AlgorithmComparisonTable", () => {
 		expect(within(firstBefore).getByText("Expands evenly outward from every seed in turn.")).toBeInTheDocument();
 		fireEvent.click(valueHeader);
 		const firstAfter = within(exploration).getAllByRole("row")[1];
-		expect(within(firstAfter).getByText("Expands the highest-degree candidate next.")).toBeInTheDocument();
+		expect(within(firstAfter).getByText("Expands the lowest-degree candidate next, leaving hubs until later.")).toBeInTheDocument();
 	});
 
 	it("filters by family", () => {
@@ -206,7 +206,7 @@ describe("AlgorithmComparisonTable", () => {
 		renderTable();
 		const exploration = explorationRegion();
 		expect(within(exploration).getByText("Status and action")).toBeInTheDocument();
-		const domeName = within(exploration).getAllByText("Expands the highest-degree candidate next.")[0];
+		const domeName = within(exploration).getAllByText("Expands the lowest-degree candidate next, leaving hubs until later.")[0];
 		expect(domeName.closest("th")).toHaveAttribute("scope", "row");
 	});
 

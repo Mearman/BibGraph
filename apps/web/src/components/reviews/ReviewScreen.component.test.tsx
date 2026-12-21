@@ -30,7 +30,7 @@ const explorationRows: readonly ComparisonRow[] = [
 		label: "DOME",
 		family: "novel",
 		stage: "exploration",
-		description: "Expands the highest-degree candidate next.",
+		description: "Expands the lowest-degree candidate next, leaving hubs until later.",
 		value: 2,
 		evidence: "recovered 2 of 2 held-out seeds within a budget of 32 works",
 		chosen: true,
