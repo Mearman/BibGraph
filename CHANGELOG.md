@@ -1,3 +1,14 @@
+## [24.11.1](https://github.com/Mearman/BibGraph/compare/v24.11.0...v24.11.1) (2026-12-21)
+
+### Bug Fixes
+
+* **ci:** let determine-version push ([6c8a5b1](https://github.com/Mearman/BibGraph/commit/6c8a5b15dd7fbffb7632dab543b96d06e8cf7c70))
+* **ci:** stop determine-version pushing a bump commit ([c2b5cfc](https://github.com/Mearman/BibGraph/commit/c2b5cfc3532690b38bb82092073ebc4fa3d935aa))
+
+### Chores
+
+* **ci:** bump version to 24.11.1 for build [skip ci] ([e867db6](https://github.com/Mearman/BibGraph/commit/e867db6408494c22de716d63a853f6cbfe5cb81f))
+
 ## [24.11.0](https://github.com/Mearman/BibGraph/compare/v24.10.1...v24.11.0) (2026-12-21)
 
 ### Features
