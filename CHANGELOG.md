@@ -1,3 +1,13 @@
+## [24.11.3](https://github.com/Mearman/BibGraph/compare/v24.11.2...v24.11.3) (2026-12-22)
+
+### Build System
+
+* **deps:** declare vite 8.3.7 to match the override ([1739604](https://github.com/Mearman/BibGraph/commit/173960413e2183b288dd4e2882d9e3b8c0249c37))
+
+### CI/CD
+
+* **ci:** take the pnpm version from packageManager ([6b99007](https://github.com/Mearman/BibGraph/commit/6b99007a81d95087edab8b0606c1d4a5f352f923))
+
 ## [24.11.2](https://github.com/Mearman/BibGraph/compare/v24.11.1...v24.11.2) (2026-12-22)
 
 ### Bug Fixes
