@@ -1311,3 +1311,15 @@ jobs:
         if: success()
         run: |
           echo "🎉 All checks passed! Ready for merge/deployment." >> "${GITHUB_STEP_SUMMARY}"
+
+  # The one check a branch ruleset can require: it fails when any job a merge waits for failed or was cancelled.
+  required-checks:
+    name: Required Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    needs: [syncpack, validate, security-audit, smoke-tests, coverage]
+    if: always()
+    steps:
+      - name: Fail if a required job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
