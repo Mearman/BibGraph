@@ -25,10 +25,13 @@ declare global {
  * This prevents the router from intercepting errors that should go to GlobalErrorBoundary
  */
 export const RouterErrorComponent: React.FC<ErrorComponentProps> = ({
-  error,
+  error: thrown,
   reset,
   info,
 }) => {
+  // A route can throw any value, so the router types it as unknown.
+  const error = React.useMemo(() => (thrown instanceof Error ? thrown : new Error(String(thrown))), [thrown]);
+
   // Utility function for user agent grouping
   const getUserAgentGroup = (): string => {
     if (typeof navigator === 'undefined') return 'unknown';
@@ -82,7 +85,7 @@ export const RouterErrorComponent: React.FC<ErrorComponentProps> = ({
     error.message.includes("ReactFlow")
   ) {
     // Re-throw to bubble up to GlobalErrorBoundary
-    throw error;
+    throw thrown;
   }
 
   // A failed lazy-chunk import cannot be retried in place: the module registry caches the rejection, so a full reload is the working recovery.
