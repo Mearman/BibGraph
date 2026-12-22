@@ -31,7 +31,7 @@ auditConfig:
 overrides:
   "parse5@^8": 8.1.1
   "es-toolkit@<1.53.1": 1.54.0
-  koa: 3.2.1
+  koa: 3.3.1
   body-parser: 2.2.1
   "@babel/plugin-transform-modules-systemjs": 7.29.8
   "brace-expansion@^4": 5.0.12
