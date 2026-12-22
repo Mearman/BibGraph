@@ -1,3 +1,17 @@
+## [24.11.2](https://github.com/Mearman/BibGraph/compare/v24.11.1...v24.11.2) (2026-12-22)
+
+### Bug Fixes
+
+* **web:** treat a route error as unknown ([605552d](https://github.com/Mearman/BibGraph/commit/605552d80c731c21e60d95e777e3e6d9f50f3711))
+
+### CI/CD
+
+* **ci:** add an aggregate Required Checks job ([dbf53ec](https://github.com/Mearman/BibGraph/commit/dbf53ec2a28733df513e5ca68571afe707909f72))
+
+### Chores
+
+* **deps:** apply the pending updates and clear the audit ([9fab63e](https://github.com/Mearman/BibGraph/commit/9fab63eaa934de76f631fb4ad24fb40111807972))
+
 ## [24.11.1](https://github.com/Mearman/BibGraph/compare/v24.11.0...v24.11.1) (2026-12-21)
 
 ### Bug Fixes
