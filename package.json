@@ -53,8 +53,8 @@
     "validate": "turbo run _typecheck _lint _test _build"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.2",
-    "@commitlint/config-conventional": "21.2.2",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint-react/eslint-plugin": "5.30.2",
     "@eslint/js": "10.0.1",
     "@eslint/markdown": "8.0.3",
