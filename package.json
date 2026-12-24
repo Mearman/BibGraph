@@ -71,7 +71,7 @@
     "@swc-node/register": "1.12.1",
     "@swc/core": "1.16.1",
     "@swc/helpers": "0.5.23",
-    "@tanstack/eslint-plugin-query": "5.102.8",
+    "@tanstack/eslint-plugin-query": "5.108.9",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.14",
